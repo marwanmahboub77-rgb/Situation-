@@ -7,18 +7,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=21" />
 </head>
 <body>
   <main class="reel" id="reel">
     <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
 
     <header class="hud">
-      <span class="pill" id="scene-pill">مكالمة • كازا → الرباط</span>
-      <div class="ep-nav">
-        <button type="button" class="ep-btn active" data-ep="EP01">1</button>
-        <button type="button" class="ep-btn" data-ep="EP02A">2A</button>
-        <button type="button" class="ep-btn" data-ep="EP02B">2B</button>
+      <div class="hud-left">
+        <span class="pill" id="scene-pill">مكالمة • كازا → الرباط</span>
+        <div class="ep-nav">
+          <button type="button" class="ep-btn active" data-ep="EP01">1</button>
+          <button type="button" class="ep-btn" data-ep="EP02A">2A</button>
+          <button type="button" class="ep-btn" data-ep="EP02B">2B</button>
+        </div>
       </div>
       <span class="timer-pill" id="timer">00 / 45s</span>
     </header>
@@ -26,23 +28,33 @@
     <div class="alert-chip" id="alert-chip">⚠️ معلومة: خوها فايت دخل الحبس!</div>
 
     <section class="world">
+      <div class="shock-flash" id="shock-flash"></div>
+
       <!-- 1. مشهد المكالمة -->
       <div class="scene call-scene active" id="call-scene">
         <div class="call-card">
-          <div class="ring-badge" id="ring-badge">📞 مكالمة واردة • كازابلانكا</div>
+          <div class="ring-badge" id="ring-badge">📞 واتساب • مكالمة واردة</div>
           <div class="caller-name">سلمى (كازا)</div>
           <div class="call-sub">داخلة للرباط دابا…</div>
+          <div class="wa-bubble" id="wa-bubble">
+            <span class="wa-msg">سلمى (كازا): ألو؟ أنا فـ الرباط</span>
+            <span class="wa-typing">Typing...</span>
+          </div>
         </div>
         <div class="solo-marouan speaking" id="call-marouan">
           <span class="tag">مروان</span>
           <svg viewBox="0 0 180 250">
-            <rect x="46" y="118" width="88" height="114" rx="24" fill="#0f294a"/>
-            <rect x="74" y="118" width="32" height="92" rx="7" fill="#f8fafc"/>
-            <ellipse cx="90" cy="66" rx="39" ry="43" fill="#d6a27c"/>
-            <path d="M50 64 C52 18, 128 18, 130 64 C118 44, 104 40, 90 40 C76 40, 62 44, 50 64 Z" fill="#111827"/>
-            <circle cx="75" cy="68" r="4" fill="#0f172a"/>
-            <circle cx="105" cy="68" r="4" fill="#0f172a"/>
-            <path d="M79 88 Q90 96 101 88" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <rect x="46" y="122" width="88" height="114" rx="24" fill="#0f294a"/>
+            <rect x="74" y="122" width="32" height="92" rx="7" fill="#f8fafc"/>
+            <ellipse cx="90" cy="70" rx="38" ry="41" fill="#d6a27c"/>
+            <path d="M48 66 C48 22, 132 22, 132 66 C122 46, 106 42, 90 42 C74 42, 58 46, 48 66 Z" fill="#0f172a"/>
+            <circle cx="58" cy="40" r="13" fill="#0f172a"/>
+            <circle cx="78" cy="28" r="14" fill="#0f172a"/>
+            <circle cx="102" cy="28" r="14" fill="#0f172a"/>
+            <circle cx="122" cy="40" r="13" fill="#0f172a"/>
+            <circle cx="75" cy="72" r="4" fill="#0f172a"/>
+            <circle cx="105" cy="72" r="4" fill="#0f172a"/>
+            <path d="M79 92 Q90 100 101 92" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
           </svg>
         </div>
       </div>
@@ -69,40 +81,51 @@
       <div class="scene cafe-scene" id="cafe-scene">
         <div class="cafe-sign">CAFÉ RABAT</div>
         <div class="cast">
+          <!-- مروان -->
           <div class="char marouan" id="char-marouan">
             <span class="tag">مروان</span>
             <svg viewBox="0 0 180 250">
-              <rect x="46" y="118" width="88" height="114" rx="24" fill="#0f294a"/>
-              <rect x="74" y="118" width="32" height="92" rx="7" fill="#f8fafc"/>
-              <ellipse cx="90" cy="66" rx="39" ry="43" fill="#d6a27c"/>
-              <path d="M50 64 C52 18, 128 18, 130 64 C118 44, 104 40, 90 40 C76 40, 62 44, 50 64 Z" fill="#111827"/>
-              <circle cx="75" cy="68" r="4" fill="#0f172a"/>
-              <circle cx="105" cy="68" r="4" fill="#0f172a"/>
-              <path d="M79 88 Q90 96 101 88" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <rect x="46" y="122" width="88" height="114" rx="24" fill="#0f294a"/>
+              <rect x="74" y="122" width="32" height="92" rx="7" fill="#f8fafc"/>
+              <ellipse cx="90" cy="70" rx="38" ry="41" fill="#d6a27c"/>
+              <path d="M48 66 C48 22, 132 22, 132 66 C122 46, 106 42, 90 42 C74 42, 58 46, 48 66 Z" fill="#0f172a"/>
+              <circle cx="58" cy="40" r="13" fill="#0f172a"/>
+              <circle cx="78" cy="28" r="14" fill="#0f172a"/>
+              <circle cx="102" cy="28" r="14" fill="#0f172a"/>
+              <circle cx="122" cy="40" r="13" fill="#0f172a"/>
+              <g class="m-eyes">
+                <circle cx="75" cy="72" r="4" fill="#0f172a"/>
+                <circle cx="105" cy="72" r="4" fill="#0f172a"/>
+              </g>
+              <path class="m-mouth" d="M79 92 Q90 100 101 92" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
             </svg>
           </div>
 
+          <!-- سلمى -->
           <div class="char her" id="char-her">
             <span class="tag">سلمى</span>
             <svg viewBox="0 0 180 250">
-              <rect x="48" y="120" width="84" height="112" rx="24" fill="#be185d"/>
-              <ellipse cx="90" cy="68" rx="37" ry="41" fill="#d6a27c"/>
-              <path d="M46 74 C46 18, 134 18, 134 74 L134 126 L116 126 L116 72 C106 54, 74 54, 64 72 L64 126 L46 126 Z" fill="#271c19"/>
-              <circle cx="76" cy="69" r="4" fill="#0f172a"/>
-              <circle cx="104" cy="69" r="4" fill="#0f172a"/>
-              <path d="M80 88 Q90 96 100 88" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <rect x="48" y="124" width="84" height="112" rx="24" fill="#be185d"/>
+              <path d="M42 74 C42 18, 138 18, 138 74 L144 176 L118 176 L116 84 C104 60, 76 60, 64 84 L62 176 L36 176 Z" fill="#1f1613"/>
+              <ellipse cx="90" cy="72" rx="36" ry="39" fill="#d6a27c"/>
+              <path d="M52 62 C64 36, 116 36, 128 62 C112 52, 68 52, 52 62 Z" fill="#1f1613"/>
+              <circle cx="76" cy="73" r="4" fill="#0f172a"/>
+              <circle cx="104" cy="73" r="4" fill="#0f172a"/>
+              <path d="M80 93 Q90 101 100 93" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
             </svg>
           </div>
 
+          <!-- خوها -->
           <div class="char brother" id="char-brother">
             <span class="tag">خوها</span>
             <svg viewBox="0 0 180 250">
-              <rect x="42" y="114" width="96" height="118" rx="24" fill="#334155"/>
-              <ellipse cx="90" cy="65" rx="40" ry="43" fill="#c68f68"/>
-              <path d="M50 58 Q90 20 130 58 Q116 42 90 42 Q64 42 50 58 Z" fill="#0f172a"/>
-              <circle cx="74" cy="66" r="4.2" fill="#0f172a"/>
-              <circle cx="106" cy="66" r="4.2" fill="#0f172a"/>
-              <path d="M77 88 L103 88" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <rect x="42" y="118" width="96" height="118" rx="24" fill="#334155"/>
+              <ellipse cx="90" cy="69" rx="39" ry="41" fill="#c68f68"/>
+              <path d="M48 64 C48 22, 132 22, 132 64 C120 44, 106 40, 90 40 C74 40, 60 44, 48 64 Z" fill="#090d16"/>
+              <rect x="52" y="34" width="76" height="18" rx="9" fill="#090d16"/>
+              <circle cx="74" cy="70" r="4.2" fill="#0f172a"/>
+              <circle cx="106" cy="70" r="4.2" fill="#0f172a"/>
+              <path d="M77 92 L103 92" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
             </svg>
           </div>
         </div>
@@ -111,11 +134,15 @@
       </div>
     </section>
 
-    <section class="choices-box">
-      <div class="choices-title" id="choices-title">شنو غادي يدير مروان؟</div>
+    <!-- بلاكة السؤال كتبقى ظاهرة حتى اللخر -->
+    <section class="choices-box" id="choices-box">
+      <div class="choices-header">
+        <div class="choices-title" id="choices-title">شنو غادي يدير مروان؟</div>
+        <span class="vote-cd" id="vote-cd">15s</span>
+      </div>
       <div class="choices-grid">
         <div class="choice-pill" id="choice-a">A: يجلس ويهدر معاه</div>
-        <div class="choice-pill" id="choice-b">B: يهرب ويبلوكيها</div>
+        <div class="choice-pill" id="choice-b">🚫 B: يهرب ويبلوكيها</div>
       </div>
     </section>
 
@@ -128,7 +155,14 @@
       <div class="end-badge" id="end-badge">صوّت فالكومنتيرات</div>
       <h2 id="end-title">A ولا B؟</h2>
       <p id="end-sub">الاختيار اللي غادي يغلب هو الجزء 2</p>
-      <div class="end-cta">خلّي اختيارك فالكومنتيرات</div>
+      <div class="end-question-box">
+        <div class="end-q-title" id="end-q-title">شنو غادي يدير مروان؟</div>
+        <div class="end-q-opts">
+          <span id="end-opt-a">A: يجلس ويهدر معاه</span>
+          <span id="end-opt-b">🚫 B: يهرب ويبلوكيها</span>
+        </div>
+      </div>
+      <div class="end-cta">صوّت A ولا B فالكومنتيرات — الجزء 2 غادي يكون على حساب الأغلبية</div>
     </div>
 
     <footer class="controls" id="controls">
@@ -140,7 +174,7 @@
     </footer>
   </main>
 
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <script src="data.js?v=21"></script>
+  <script src="script.js?v=21"></script>
 </body>
 </html>
