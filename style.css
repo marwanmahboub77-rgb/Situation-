@@ -12,6 +12,10 @@ body { display: grid; place-items: center; }
   justify-content: space-between;
   position: relative;
   overflow: hidden;
+  transition: background 0.45s ease;
+}
+.reel.tension-mode {
+  background: linear-gradient(180deg, #240b0e 0%, #3b1318 55%, #0f172a 100%);
 }
 @media (min-width: 769px) and (min-height: 700px) {
   .reel { border-radius: 24px; border: 2px solid rgba(251, 191, 36, 0.35); }
@@ -44,8 +48,20 @@ body { display: grid; place-items: center; }
 .ep-btn.active { background: #fbbf24; color: #1c1917; }
 .timer-pill { background: rgba(0,0,0,0.45); color: #fde68a; padding: 4px 9px; border-radius: 10px; font-size: 12px; font-weight: 800; direction: ltr; }
 
+.history-strip {
+  margin: 2px 14px 0;
+  align-self: flex-start;
+  background: rgba(255,255,255,0.08);
+  color: #e2e8f0;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  z-index: 10;
+}
+
 .alert-chip {
-  margin: 6px 14px 0;
+  margin: 5px 14px 0;
   align-self: center;
   background: #dc2626;
   color: #fff;
@@ -115,7 +131,7 @@ body { display: grid; place-items: center; }
 .dashes.run { animation: roadMove 0.6s linear infinite; }
 @keyframes roadMove { from { transform: translateX(0); } to { transform: translateX(-56px); } }
 
-/* 3. الكافي */
+/* 3. الكافي + بخار القهوة */
 .cafe-scene { display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 10px 0; }
 .cafe-sign { position: absolute; top: 8px; left: 12px; background: rgba(0,0,0,0.55); border: 1px solid rgba(251,191,36,0.45); color: #fde68a; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; z-index: 6; }
 .cast { display: flex; justify-content: space-around; align-items: flex-end; gap: 6px; z-index: 3; }
@@ -128,6 +144,39 @@ body { display: grid; place-items: center; }
 
 .marouan.shocked .m-eyes circle { r: 6.2; }
 .marouan.shocked .m-mouth { d: path("M83 96 Q90 88 97 96"); }
+
+.coffee-cups {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  width: 68%;
+  margin: 0 auto -4px;
+  z-index: 6;
+}
+.cup {
+  width: 22px;
+  height: 14px;
+  background: #f8fafc;
+  border-radius: 0 0 7px 7px;
+  border-top: 3px solid #451a03;
+  position: relative;
+}
+.steam {
+  position: absolute;
+  top: -14px;
+  left: 5px;
+  width: 10px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  filter: blur(2px);
+  animation: steamRise 1.8s ease-out infinite;
+}
+@keyframes steamRise {
+  0% { transform: translateY(4px) scale(0.8); opacity: 0; }
+  50% { opacity: 0.65; }
+  100% { transform: translateY(-10px) scale(1.3); opacity: 0; }
+}
 
 .table-bar { height: 18px; width: 100%; background: linear-gradient(180deg, #78350f, #451a03); border-top: 3px solid #b45309; border-radius: 10px 10px 0 0; z-index: 5; }
 .block-badge { position: absolute; top: 44%; left: 50%; transform: translate(-50%,-50%) scale(0); background: #ef4444; color: #fff; font-weight: 800; padding: 8px 16px; border-radius: 12px; z-index: 12; transition: transform 0.35s ease; }
@@ -146,11 +195,7 @@ body { display: grid; place-items: center; }
   pointer-events: none;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
-.choices-box.show {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
+.choices-box.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .choices-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
 .choices-title { font-size: 12.5px; font-weight: 800; color: #fde68a; }
 .vote-cd { background: rgba(239,68,68,0.22); border: 1px solid rgba(248,113,113,0.6); color: #fca5a5; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; direction: ltr; }
