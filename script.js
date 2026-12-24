@@ -47,16 +47,23 @@ function typeText(el, text, speed = 28) {
   }, speed);
 }
 
-function setScene(name) {
+function setScene(name, parked = false) {
   $("call-scene")?.classList.toggle("active", name === "call");
-  $("drive-scene")?.classList.toggle("active", name === "drive");
+  const drive = $("drive-scene");
+  drive?.classList.toggle("active", name === "drive");
+  drive?.classList.toggle("parked", Boolean(parked));
   $("cafe-scene")?.classList.toggle("active", name === "cafe");
+
+  if ($("city-label")) {
+    $("city-label").textContent = parked ? "حدا الطوموبيل • برا الكافي" : "طريق الرباط • كافي المركز";
+  }
 }
 
 function triggerShock() {
   const reel = $("reel");
   const flash = $("shock-flash");
   const m = $("char-marouan");
+  const outM = $("outside-marouan");
 
   reel?.classList.remove("shake");
   void reel?.offsetWidth;
@@ -64,6 +71,7 @@ function triggerShock() {
 
   flash?.classList.add("show");
   m?.classList.add("shocked");
+  outM?.classList.add("shocked");
 
   timers.push(setTimeout(() => {
     flash?.classList.remove("show");
@@ -72,10 +80,16 @@ function triggerShock() {
 
 function setAction(action, who) {
   const m = $("char-marouan");
-  m?.classList.remove("run-away", "sit-talk", "speaking");
+  const h = $("char-her");
+  const b = $("char-brother");
+  [m, h, b].forEach((el) => el?.classList.remove("run-away", "sit-talk", "speaking"));
+
   if (action === "run-away") m?.classList.add("run-away");
-  if (action === "sit-talk") m?.classList.add("sit-talk");
+  if (action === "sit-talk") [m, h, b].forEach((el) => el?.classList.add("sit-talk"));
+
   if (who === "مروان") m?.classList.add("speaking");
+  if (who === "سلمى") h?.classList.add("speaking");
+  if (who === "ياسين") b?.classList.add("speaking");
 }
 
 function runEpisode(key = currentEp) {
@@ -105,6 +119,7 @@ function runEpisode(key = currentEp) {
   $("block-badge")?.classList.remove("show");
   $("shock-flash")?.classList.remove("show");
   $("char-marouan")?.classList.remove("shocked");
+  $("outside-marouan")?.classList.remove("shocked");
 
   const showAt = typeof ep.showChoicesAt === "number" ? ep.showChoicesAt : 30000;
   const voteTotalSec = Math.max(1, Math.round((TOTAL_SEC * 1000 - showAt) / 1000));
@@ -133,7 +148,7 @@ function runEpisode(key = currentEp) {
 
   ep.steps.forEach((st) => {
     timers.push(setTimeout(() => {
-      setScene(st.scene);
+      setScene(st.scene, st.parked);
       setAction(st.action, st.who);
       $("alert-chip")?.classList.toggle("show", Boolean(st.alert));
       $("reel")?.classList.toggle("tension-mode", Boolean(st.alert));
