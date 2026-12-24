@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=23" />
 </head>
 <body>
   <main class="reel" id="reel">
@@ -24,6 +24,8 @@
       </div>
       <span class="timer-pill" id="timer">00 / 45s</span>
     </header>
+
+    <div class="history-strip" id="history-strip">المسار: EP01</div>
 
     <div class="alert-chip" id="alert-chip">⚠️ معلومة: خوها فايت دخل الحبس!</div>
 
@@ -129,20 +131,24 @@
             </svg>
           </div>
         </div>
+
+        <div class="coffee-cups" aria-hidden="true">
+          <div class="cup"><span class="steam"></span></div>
+          <div class="cup"><span class="steam"></span></div>
+        </div>
         <div class="table-bar"></div>
         <div class="block-badge" id="block-badge">🚫 BLOCKED</div>
       </div>
     </section>
 
-    <!-- بلاكة السؤال كتطلع فـ 30ث وكتبقى ظاهرة حتى اللخر -->
     <section class="choices-box" id="choices-box">
       <div class="choices-header">
-        <div class="choices-title" id="choices-title">شنو غادي يدير مروان؟</div>
-        <span class="vote-cd" id="vote-cd">15s</span>
+        <div class="choices-title" id="choices-title">مروان خرج للطوموبيل… شنو غادي يدير؟</div>
+        <span class="vote-cd" id="vote-cd">12s</span>
       </div>
       <div class="choices-grid">
-        <div class="choice-pill" id="choice-a">A: يجلس ويهدر معاه</div>
-        <div class="choice-pill" id="choice-b">🚫 B: يهرب ويبلوكيها</div>
+        <div class="choice-pill" id="choice-a">A: يرجع للكافي ويكمل معاهم</div>
+        <div class="choice-pill" id="choice-b">🚫 B: يمشي فحالو ويبلوكيها</div>
       </div>
     </section>
 
@@ -156,10 +162,10 @@
       <h2 id="end-title">A ولا B؟</h2>
       <p id="end-sub">الاختيار اللي غادي يغلب هو الجزء 2</p>
       <div class="end-question-box">
-        <div class="end-q-title" id="end-q-title">شنو غادي يدير مروان؟</div>
+        <div class="end-q-title" id="end-q-title">مروان خرج للطوموبيل… شنو غادي يدير؟</div>
         <div class="end-q-opts">
-          <span id="end-opt-a">A: يجلس ويهدر معاه</span>
-          <span id="end-opt-b">🚫 B: يهرب ويبلوكيها</span>
+          <span id="end-opt-a">A: يرجع للكافي ويكمل معاهم</span>
+          <span id="end-opt-b">🚫 B: يمشي فحالو ويبلوكيها</span>
         </div>
       </div>
       <div class="end-cta">صوّت A ولا B فالكومنتيرات — الجزء 2 غادي يكون على حساب الأغلبية</div>
@@ -174,7 +180,7 @@
     </footer>
   </main>
 
-  <script src="data.js?v=22"></script>
-  <script src="script.js?v=22"></script>
+  <script src="data.js?v=23"></script>
+  <script src="script.js?v=23"></script>
 </body>
 </html>
