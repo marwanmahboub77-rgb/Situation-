@@ -6,6 +6,7 @@ const STORY_EPISODES = {
       A: "A: يجلس ويهدر معاه",
       B: "🚫 B: يهرب ويبلوكيها"
     },
+    showChoicesAt: 30000,
     steps: [
       {
         at: 0,
@@ -35,7 +36,7 @@ const STORY_EPISODES = {
         block: false,
         action: "",
         label: "19–30ث: المفاجأة",
-        text: "سلمى قالت ليا جيتي… أنا خوها، وفايت دخلت الحبس."
+        text: "السلام خويا مروان، قالت ليا سلمى بلي نتا الصديق ديالها."
       },
       {
         at: 30000,
@@ -62,6 +63,7 @@ const STORY_EPISODES = {
       A: "A: يطلب قهوة ويحترم الموقف",
       B: "B: يبدل الطابلة ويخرج"
     },
+    showChoicesAt: 20000,
     steps: [
       {
         at: 0,
@@ -108,6 +110,7 @@ const STORY_EPISODES = {
       A: "A: يمشي لقهوة أخرى ويرتاح",
       B: "B: يصيفط ميساج يوضح ليه"
     },
+    showChoicesAt: 20000,
     steps: [
       {
         at: 0,
