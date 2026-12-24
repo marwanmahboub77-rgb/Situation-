@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>موقف الكافي - الرباط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="reel" id="reel">
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+    <header class="hud">
+      <span class="pill" id="scene-pill">مكالمة • كازا → الرباط</span>
+      <div class="ep-nav">
+        <button type="button" class="ep-btn active" data-ep="EP01">1</button>
+        <button type="button" class="ep-btn" data-ep="EP02A">2A</button>
+        <button type="button" class="ep-btn" data-ep="EP02B">2B</button>
+      </div>
+      <span class="timer-pill" id="timer">00 / 45s</span>
+    </header>
+
+    <div class="alert-chip" id="alert-chip">⚠️ معلومة: خوها فايت دخل الحبس!</div>
+
+    <section class="world">
+      <!-- 1. مشهد المكالمة -->
+      <div class="scene call-scene active" id="call-scene">
+        <div class="call-card">
+          <div class="ring-badge" id="ring-badge">📞 مكالمة واردة • كازابلانكا</div>
+          <div class="caller-name">سلمى (كازا)</div>
+          <div class="call-sub">داخلة للرباط دابا…</div>
+        </div>
+        <div class="solo-marouan speaking" id="call-marouan">
+          <span class="tag">مروان</span>
+          <svg viewBox="0 0 180 250">
+            <rect x="46" y="118" width="88" height="114" rx="24" fill="#0f294a"/>
+            <rect x="74" y="118" width="32" height="92" rx="7" fill="#f8fafc"/>
+            <ellipse cx="90" cy="66" rx="39" ry="43" fill="#d6a27c"/>
+            <path d="M50 64 C52 18, 128 18, 130 64 C118 44, 104 40, 90 40 C76 40, 62 44, 50 64 Z" fill="#111827"/>
+            <circle cx="75" cy="68" r="4" fill="#0f172a"/>
+            <circle cx="105" cy="68" r="4" fill="#0f172a"/>
+            <path d="M79 88 Q90 96 101 88" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 2. مشهد الطريق بالسيارة -->
+      <div class="scene drive-scene" id="drive-scene">
+        <div class="city-label">طريق الرباط • كافي المركز</div>
+        <div class="skyline">
+          <div class="b b1"></div><div class="b b2"></div><div class="b b3"></div><div class="b b4"></div>
+        </div>
+        <svg class="car moving" id="car" viewBox="0 0 280 120">
+          <path d="M44 68 L74 32 L182 32 L226 68 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="3"/>
+          <rect x="82" y="40" width="44" height="22" rx="4" fill="#e0f2fe"/>
+          <rect x="134" y="40" width="42" height="22" rx="4" fill="#e0f2fe"/>
+          <rect x="18" y="64" width="244" height="30" rx="12" fill="#0369a1"/>
+          <circle cx="250" cy="76" r="5" fill="#fde047"/>
+          <g class="wheel"><circle cx="72" cy="94" r="17" fill="#111827" stroke="#cbd5e1" stroke-width="3"/><circle cx="72" cy="94" r="6" fill="#94a3b8"/></g>
+          <g class="wheel"><circle cx="212" cy="94" r="17" fill="#111827" stroke="#cbd5e1" stroke-width="3"/><circle cx="212" cy="94" r="6" fill="#94a3b8"/></g>
+        </svg>
+        <div class="road"><div class="dashes run"></div></div>
+      </div>
+
+      <!-- 3. مشهد الكافي -->
+      <div class="scene cafe-scene" id="cafe-scene">
+        <div class="cafe-sign">CAFÉ RABAT</div>
+        <div class="cast">
+          <div class="char marouan" id="char-marouan">
+            <span class="tag">مروان</span>
+            <svg viewBox="0 0 180 250">
+              <rect x="46" y="118" width="88" height="114" rx="24" fill="#0f294a"/>
+              <rect x="74" y="118" width="32" height="92" rx="7" fill="#f8fafc"/>
+              <ellipse cx="90" cy="66" rx="39" ry="43" fill="#d6a27c"/>
+              <path d="M50 64 C52 18, 128 18, 130 64 C118 44, 104 40, 90 40 C76 40, 62 44, 50 64 Z" fill="#111827"/>
+              <circle cx="75" cy="68" r="4" fill="#0f172a"/>
+              <circle cx="105" cy="68" r="4" fill="#0f172a"/>
+              <path d="M79 88 Q90 96 101 88" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="char her" id="char-her">
+            <span class="tag">سلمى</span>
+            <svg viewBox="0 0 180 250">
+              <rect x="48" y="120" width="84" height="112" rx="24" fill="#be185d"/>
+              <ellipse cx="90" cy="68" rx="37" ry="41" fill="#d6a27c"/>
+              <path d="M46 74 C46 18, 134 18, 134 74 L134 126 L116 126 L116 72 C106 54, 74 54, 64 72 L64 126 L46 126 Z" fill="#271c19"/>
+              <circle cx="76" cy="69" r="4" fill="#0f172a"/>
+              <circle cx="104" cy="69" r="4" fill="#0f172a"/>
+              <path d="M80 88 Q90 96 100 88" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="char brother" id="char-brother">
+            <span class="tag">خوها</span>
+            <svg viewBox="0 0 180 250">
+              <rect x="42" y="114" width="96" height="118" rx="24" fill="#334155"/>
+              <ellipse cx="90" cy="65" rx="40" ry="43" fill="#c68f68"/>
+              <path d="M50 58 Q90 20 130 58 Q116 42 90 42 Q64 42 50 58 Z" fill="#0f172a"/>
+              <circle cx="74" cy="66" r="4.2" fill="#0f172a"/>
+              <circle cx="106" cy="66" r="4.2" fill="#0f172a"/>
+              <path d="M77 88 L103 88" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="table-bar"></div>
+        <div class="block-badge" id="block-badge">🚫 BLOCKED</div>
+      </div>
+    </section>
+
+    <section class="choices-box">
+      <div class="choices-title" id="choices-title">شنو غادي يدير مروان؟</div>
+      <div class="choices-grid">
+        <div class="choice-pill" id="choice-a">A: يجلس ويهدر معاه</div>
+        <div class="choice-pill" id="choice-b">B: يهرب ويبوكيها</div>
+      </div>
+    </section>
+
+    <section class="dialogue">
+      <div class="speaker-tag" id="speaker-tag">سلمى</div>
+      <div class="bubble" id="bubble"></div>
+    </section>
+
+    <div class="end-card" id="end-card">
+      <div class="end-badge" id="end-badge">صوّت فالكومنتيرات</div>
+      <h2 id="end-title">A ولا B؟</h2>
+      <p id="end-sub">الاختيار اللي غادي يغلب هو الجزء 2</p>
+      <div class="end-cta">خلّي اختيارك فالكومنتيرات</div>
+    </div>
+
+    <footer class="controls" id="controls">
+      <span id="step-label">00–09ث: المكالمة</span>
+      <div class="btn-group">
+        <button type="button" id="hide-ui">تصوير</button>
+        <button type="button" id="replay">إعادة</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
