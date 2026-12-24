@@ -75,6 +75,9 @@ function runEpisode(key = currentEp) {
   if ($("end-opt-a")) $("end-opt-a").textContent = ep.choices.A;
   if ($("end-opt-b")) $("end-opt-b").textContent = ep.choices.B;
 
+  const choicesBox = $("choices-box");
+  choicesBox?.classList.remove("show");
+
   $("end-card")?.classList.remove("show");
   $("alert-chip")?.classList.remove("show");
   $("block-badge")?.classList.remove("show");
@@ -83,6 +86,11 @@ function runEpisode(key = currentEp) {
   if ($("vote-cd")) $("vote-cd").textContent = "15s";
   if ($("timer")) $("timer").textContent = `00 / ${TOTAL_SEC}s`;
   if ($("progress")) $("progress").style.width = "0%";
+
+  const showAt = typeof ep.showChoicesAt === "number" ? ep.showChoicesAt : 30000;
+  timers.push(setTimeout(() => {
+    choicesBox?.classList.add("show");
+  }, showAt));
 
   let shockedOnce = false;
   const start = Date.now();
